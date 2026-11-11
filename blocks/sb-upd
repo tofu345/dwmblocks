@@ -1,15 +1,15 @@
 #!/bin/sh
-
 # script for updating dwmblocks
 
-[ $# -ne 1 ] && echo "usage: $0 (vol|bat)" && exit 1
+[ $# -ne 1 ] && echo "usage: $0 (vol|bat|mpris)" && exit 1
 
 signal=""
 case $1 in
-    vol) signal=1;;
-    bat) signal=2;;
+    vol)   signal=1;;
+    bat)   signal=2;;
+    mpris) signal=3;;
     *)   echo "invalid block" && exit 1;;
 esac
 
-pid=$(pgrep -x dwmblocks)
+pid=$(pidof -s dwmblocks)
 [ -n "$pid" ] && /bin/kill "-RTMIN+$signal" "$pid"

@@ -1,9 +1,5 @@
 #!/bin/sh
 
-case $BUTTON in
-    1) alacritty -e impala & ;;
-esac
-
 data=$(iwctl station wlan0 show)
 state=$(echo "${data}" | grep State)
 regex="^ *State *connected"

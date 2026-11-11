@@ -1,9 +1,5 @@
 #!/bin/sh
 
-case $BUTTON in
-    1) connman-gtk & ;;
-esac
-
 if [[ $(connmanctl services) =~ ^\*.* ]]; then
     echo "^c#9ece6a^ ^d^"
 else
