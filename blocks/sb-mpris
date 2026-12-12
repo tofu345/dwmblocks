@@ -2,9 +2,10 @@
 
 playerctl="playerctl -i firefox"
 status=$($playerctl metadata -f '{{ status }}')
-if [[ $? != 0 || $status == "Paused" ]]; then
+artist=$($playerctl metadata -f '{{ artist }}')
+if [[ $? != 0 || $status == "Paused" || $artist == "" ]]; then
     echo '^c#595d70^󰝛^f2^^d^'
     exit
 fi
 
-$playerctl metadata -f '󰝚 {{ trunc(title, 50) }}'
+$playerctl metadata -f '󰝚 {{ trunc(title, 50) }} - {{ trunc(artist, 50) }}'

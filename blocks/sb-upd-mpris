@@ -1,6 +1,6 @@
 #!/bin/sh
 
 # https://www.reddit.com/r/dwm/comments/1jggu00/scripting/
-playerctl -i firefox -a metadata -f '{{ status }}' -F | while read -r line; do
+playerctl -i firefox -a metadata -f '{{ status }} {{ title }} {{ artist }}' -F | while read -r line; do
     sb-upd mpris
 done
